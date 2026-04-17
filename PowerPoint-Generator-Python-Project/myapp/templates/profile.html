@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="profile-page">
+    <!-- Left: User Info -->
+    <div class="profile-info">
+        <img class="profile-avatar" src="{{ url_for('static', filename='Profile/default.jpeg') }}" alt="Profile">
+        <div class="profile-name">{{ current_user.username }}</div>
+        <div class="profile-email">{{ current_user.email }}</div>
+        <div class="profile-badge"><i class="fa fa-check-circle me-1"></i>Active Member</div>
+        <div class="profile-stats">
+            <div class="profile-stat">
+                <span class="profile-stat-num">0</span>
+                <span class="profile-stat-label">Presentations</span>
+            </div>
+            <div class="profile-stat">
+                <span class="profile-stat-num">AI</span>
+                <span class="profile-stat-label">Powered</span>
+            </div>
+        </div>
+        <a href="{{ url_for('generate') }}" class="btn-hero-primary mt-3" style="font-size:0.88rem; padding:0.6rem 1.2rem;">
+            <i class="fa fa-magic me-1"></i>New Presentation
+        </a>
+    </div>
+
+    <!-- Right: Saved Presentations -->
+    <div class="saved-presentations">
+        <h2><i class="fa fa-folder-open me-2"></i>Your Presentations</h2>
+        <div class="pres-empty">
+            <i class="fa fa-file-powerpoint"></i>
+            <p>No saved presentations yet.</p>
+            <p style="font-size:0.82rem; margin-top:0.3rem;">Generate your first AI-powered presentation to see it here.</p>
+            <a href="{{ url_for('generate') }}" class="btn-hero-primary mt-3" style="font-size:0.88rem; padding:0.6rem 1.4rem; display:inline-flex;">
+                <i class="fa fa-magic me-1"></i>Generate Now
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock content %}

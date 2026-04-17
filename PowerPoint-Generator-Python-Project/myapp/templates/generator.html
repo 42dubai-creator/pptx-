@@ -1,0 +1,241 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="generator-page">
+    <div class="generator-header">
+        <h1><i class="fa fa-magic me-2"></i>AI Presentation Generator</h1>
+        <p>Fill in the details below and let AI build your presentation.</p>
+    </div>
+
+    <div class="generator-body">
+        <!-- Left: Form -->
+        <div class="gen-form-panel">
+            <form id="generate-form">
+
+                <!-- Mode toggle -->
+                <div class="mode-toggle-group">
+                    <label class="mode-btn active" id="mode-general-label">
+                        <input type="radio" name="mode" value="general" checked id="mode-general">
+                        <i class="fa fa-desktop me-1"></i> General
+                    </label>
+                    <label class="mode-btn" id="mode-research-label">
+                        <input type="radio" name="mode" value="research" id="mode-research">
+                        <i class="fa fa-flask me-1"></i> Research / Academic
+                    </label>
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="presentation_title"><i class="fa fa-heading me-1"></i>Presentation Title</label>
+                    <input type="text" id="presentation_title" name="presentation_title"
+                           placeholder="e.g. The Impact of Climate Change on Biodiversity" required>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group-custom">
+                        <label for="presenter_name"><i class="fa fa-user me-1"></i>Author / Presenter</label>
+                        <input type="text" id="presenter_name" name="presenter_name"
+                               placeholder="Your name or institution" required>
+                    </div>
+                    <div class="form-group-custom">
+                        <label for="number_of_slide"><i class="fa fa-layer-group me-1"></i>Number of Slides</label>
+                        <input type="number" id="number_of_slide" name="number_of_slide"
+                               min="3" max="20" value="8" required>
+                    </div>
+                </div>
+
+                <div class="form-group-custom">
+                    <label for="user_text"><i class="fa fa-align-left me-1"></i>Research Content / Topic</label>
+                    <textarea id="user_text" name="user_text" rows="8"
+                              placeholder="Paste your research abstract, paper content, or describe your topic in detail. The more context you provide, the better the AI output."></textarea>
+                </div>
+
+                <!-- Template choice -->
+                <div class="form-group-custom">
+                    <label><i class="fa fa-palette me-1"></i>Choose Template</label>
+                    <div class="template-cards">
+                        <label class="template-card" id="tpl-research">
+                            <input type="radio" name="template_choice" value="research" checked>
+                            <div class="tpl-preview research-preview">
+                                <div class="tpl-bar"></div>
+                                <div class="tpl-header"></div>
+                                <div class="tpl-lines">
+                                    <span></span><span></span><span></span>
+                                </div>
+                            </div>
+                            <span class="tpl-name">Research</span>
+                            <span class="tpl-badge">Recommended</span>
+                        </label>
+                        <label class="template-card" id="tpl-dark">
+                            <input type="radio" name="template_choice" value="dark_modern">
+                            <div class="tpl-preview dark-preview">
+                                <div class="tpl-bar dark-bar"></div>
+                                <div class="tpl-header dark-header"></div>
+                                <div class="tpl-lines dark-lines">
+                                    <span></span><span></span><span></span>
+                                </div>
+                            </div>
+                            <span class="tpl-name">Dark Modern</span>
+                        </label>
+                        <label class="template-card" id="tpl-bright">
+                            <input type="radio" name="template_choice" value="bright_modern">
+                            <div class="tpl-preview bright-preview">
+                                <div class="tpl-bar bright-bar"></div>
+                                <div class="tpl-header bright-header"></div>
+                                <div class="tpl-lines bright-lines">
+                                    <span></span><span></span><span></span>
+                                </div>
+                            </div>
+                            <span class="tpl-name">Bright Modern</span>
+                        </label>
+                        <label class="template-card" id="tpl-simple">
+                            <input type="radio" name="template_choice" value="simple">
+                            <div class="tpl-preview simple-preview">
+                                <div class="tpl-bar simple-bar"></div>
+                                <div class="tpl-header simple-header"></div>
+                                <div class="tpl-lines simple-lines">
+                                    <span></span><span></span><span></span>
+                                </div>
+                            </div>
+                            <span class="tpl-name">Simple</span>
+                        </label>
+                        <label class="template-card" id="tpl-minimal">
+                            <input type="radio" name="template_choice" value="minimal_white">
+                            <div class="tpl-preview minimal-preview">
+                                <div class="tpl-bar minimal-bar"></div>
+                                <div class="tpl-header minimal-header"></div>
+                                <div class="tpl-lines minimal-lines">
+                                    <span></span><span></span><span></span>
+                                </div>
+                            </div>
+                            <span class="tpl-name">Minimal White</span>
+                            <span class="tpl-badge tpl-badge-new">New</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Image toggle -->
+                <div class="form-check-custom">
+                    <input type="checkbox" id="insert_image" name="insert_image">
+                    <label for="insert_image">
+                        <i class="fa fa-image me-1"></i>
+                        Auto-insert images from Pexels <span class="badge-optional">optional</span>
+                    </label>
+                </div>
+
+                <button id="generate-button" type="submit">
+                    <i class="fa fa-magic me-2"></i>Generate Presentation
+                </button>
+            </form>
+        </div>
+
+        <!-- Right: Result panel -->
+        <div class="gen-result-panel" id="result-panel">
+            <div class="result-idle" id="result-idle">
+                <i class="fa fa-file-powerpoint result-idle-icon"></i>
+                <p>Your presentation will appear here once generated.</p>
+            </div>
+
+            <div class="result-loading" id="result-loading" style="display:none;">
+                <div class="spinner-ring"></div>
+                <p>AI is generating your presentation…</p>
+                <small>This may take 15–30 seconds</small>
+            </div>
+
+            <div class="result-success" id="result-success" style="display:none;">
+                <div class="success-icon"><i class="fa fa-check-circle"></i></div>
+                <h3>Presentation Ready!</h3>
+                <p>Your AI-generated presentation has been created successfully.</p>
+                <a id="download-link" href="#" class="btn-download">
+                    <i class="fa fa-download me-2"></i>Download .pptx
+                </a>
+                <button class="btn-regenerate" onclick="resetForm()">
+                    <i class="fa fa-redo me-1"></i>Generate Another
+                </button>
+            </div>
+
+            <div class="result-error" id="result-error" style="display:none;">
+                <div class="error-icon"><i class="fa fa-exclamation-triangle"></i></div>
+                <h3>Something went wrong</h3>
+                <p id="error-message">Please try again.</p>
+                <button class="btn-regenerate" onclick="resetForm()">Try Again</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // Mode toggle visual
+    document.querySelectorAll('input[name="mode"]').forEach(function(radio) {
+        radio.addEventListener('change', function() {
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            this.closest('.mode-btn').classList.add('active');
+        });
+    });
+
+    // Template card selection visual
+    document.querySelectorAll('.template-card input[type="radio"]').forEach(function(radio) {
+        radio.addEventListener('change', function() {
+            document.querySelectorAll('.template-card').forEach(c => c.classList.remove('selected'));
+            this.closest('.template-card').classList.add('selected');
+        });
+    });
+    // Mark default selected
+    const defaultTpl = document.querySelector('.template-card input[type="radio"]:checked');
+    if (defaultTpl) defaultTpl.closest('.template-card').classList.add('selected');
+
+    // Form submit
+    document.getElementById('generate-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const templateChecked = document.querySelector('input[name="template_choice"]:checked');
+        if (!templateChecked) {
+            alert('Please select a template.');
+            return;
+        }
+
+        showState('loading');
+
+        const formData = new FormData();
+        formData.append('presentation_title', document.getElementById('presentation_title').value);
+        formData.append('presenter_name', document.getElementById('presenter_name').value);
+        formData.append('number_of_slide', document.getElementById('number_of_slide').value);
+        formData.append('user_text', document.getElementById('user_text').value);
+        formData.append('template_choice', templateChecked.value);
+        formData.append('insert_image', document.getElementById('insert_image').checked ? 'true' : 'false');
+        formData.append('mode', document.querySelector('input[name="mode"]:checked').value);
+
+        fetch('/generator', {
+            method: 'POST',
+            body: formData
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.status === 'success') {
+                document.getElementById('download-link').href = data.download_url;
+                showState('success');
+            } else {
+                document.getElementById('error-message').textContent = data.message || 'Unknown error.';
+                showState('error');
+            }
+        })
+        .catch(err => {
+            document.getElementById('error-message').textContent = err.message;
+            showState('error');
+        });
+    });
+});
+
+function showState(state) {
+    ['idle','loading','success','error'].forEach(function(s) {
+        document.getElementById('result-' + s).style.display = (s === state) ? 'flex' : 'none';
+    });
+}
+
+function resetForm() {
+    showState('idle');
+}
+</script>
+
+{% endblock content %}

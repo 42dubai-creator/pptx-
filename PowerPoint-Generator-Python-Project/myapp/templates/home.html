@@ -1,0 +1,97 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge"><i class="fa fa-flask me-2"></i>AI-Powered Research Tool</div>
+        <h1>Turn Your Research Into<br><span class="hero-highlight">Stunning Presentations</span></h1>
+        <p class="hero-sub">Generate professional academic PowerPoint slides in seconds using GPT AI. Choose from research-grade templates and let AI structure your content.</p>
+        <div class="hero-actions">
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('generate') }}" class="btn-hero-primary"><i class="fa fa-magic me-2"></i>Generate Now</a>
+            {% else %}
+            <a href="{{ url_for('register') }}" class="btn-hero-primary"><i class="fa fa-rocket me-2"></i>Get Started Free</a>
+            <a href="{{ url_for('login') }}" class="btn-hero-secondary">Sign In</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="ppt-mockup">
+            <div class="ppt-slide title-slide">
+                <div class="ppt-accent-bar"></div>
+                <div class="ppt-header-band"></div>
+                <div class="ppt-title-text">Research Presentation</div>
+                <div class="ppt-sub-text">Author · Institution · 2025</div>
+                <div class="ppt-gold-line"></div>
+            </div>
+            <div class="ppt-slide content-slide">
+                <div class="ppt-accent-bar"></div>
+                <div class="ppt-header-band"></div>
+                <div class="ppt-slide-title">Methodology</div>
+                <div class="ppt-bullet">• Research design and approach</div>
+                <div class="ppt-bullet">• Data collection methods</div>
+                <div class="ppt-bullet">• Analysis framework</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="features-section">
+    <h2 class="section-title">Why ResearchPPT?</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa fa-brain"></i></div>
+            <h3>AI-Structured Content</h3>
+            <p>GPT-3.5 Turbo organizes your research into clear, academic slide content with proper structure and bullet points.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa fa-palette"></i></div>
+            <h3>Professional Templates</h3>
+            <p>Choose from research-grade templates including our exclusive dark navy academic design built for scholarly work.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa fa-image"></i></div>
+            <h3>Auto Image Insertion</h3>
+            <p>Automatically fetch relevant images from Pexels based on slide keywords to make your presentation visually engaging.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fa fa-download"></i></div>
+            <h3>Instant Download</h3>
+            <p>Download your fully formatted .pptx file instantly, ready to present or edit in PowerPoint or Google Slides.</p>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="steps-section">
+    <h2 class="section-title">How It Works</h2>
+    <div class="steps-grid">
+        <div class="step-item">
+            <div class="step-num">1</div>
+            <h4>Sign In</h4>
+            <p>Create a free account or log in to access the generator.</p>
+        </div>
+        <div class="step-arrow"><i class="fa fa-arrow-right"></i></div>
+        <div class="step-item">
+            <div class="step-num">2</div>
+            <h4>Enter Content</h4>
+            <p>Paste your research text, abstract, or topic description.</p>
+        </div>
+        <div class="step-arrow"><i class="fa fa-arrow-right"></i></div>
+        <div class="step-item">
+            <div class="step-num">3</div>
+            <h4>Choose Template</h4>
+            <p>Select a template and set the number of slides.</p>
+        </div>
+        <div class="step-arrow"><i class="fa fa-arrow-right"></i></div>
+        <div class="step-item">
+            <div class="step-num">4</div>
+            <h4>Download</h4>
+            <p>AI generates your presentation. Download the .pptx instantly.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}

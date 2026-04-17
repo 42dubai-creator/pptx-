@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <i class="fa fa-user-plus"></i>
+        </div>
+        <h2>Create Account</h2>
+        <p class="auth-tagline">Start generating AI-powered presentations</p>
+
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+
+            <div class="form-group-custom">
+                {{ form.username.label(class="auth-label") }}
+                {% if form.username.errors %}
+                    {{ form.username(class="auth-input is-invalid", placeholder="Your name") }}
+                    <div class="invalid-feedback">
+                        {% for error in form.username.errors %}<span>{{ error }}</span>{% endfor %}
+                    </div>
+                {% else %}
+                    {{ form.username(class="auth-input", placeholder="Your name") }}
+                {% endif %}
+            </div>
+
+            <div class="form-group-custom">
+                {{ form.email.label(class="auth-label") }}
+                {% if form.email.errors %}
+                    {{ form.email(class="auth-input is-invalid", placeholder="your@email.com") }}
+                    <div class="invalid-feedback">
+                        {% for error in form.email.errors %}<span>{{ error }}</span>{% endfor %}
+                    </div>
+                {% else %}
+                    {{ form.email(class="auth-input", placeholder="your@email.com") }}
+                {% endif %}
+            </div>
+
+            <div class="form-group-custom">
+                {{ form.password.label(class="auth-label") }}
+                {% if form.password.errors %}
+                    {{ form.password(class="auth-input is-invalid", placeholder="••••••••") }}
+                    <div class="invalid-feedback">
+                        {% for error in form.password.errors %}<span>{{ error }}</span>{% endfor %}
+                    </div>
+                {% else %}
+                    {{ form.password(class="auth-input", placeholder="••••••••") }}
+                {% endif %}
+            </div>
+
+            <div class="form-group-custom">
+                {{ form.confirm_password.label(class="auth-label") }}
+                {% if form.confirm_password.errors %}
+                    {{ form.confirm_password(class="auth-input is-invalid", placeholder="••••••••") }}
+                    <div class="invalid-feedback">
+                        {% for error in form.confirm_password.errors %}<span>{{ error }}</span>{% endfor %}
+                    </div>
+                {% else %}
+                    {{ form.confirm_password(class="auth-input", placeholder="••••••••") }}
+                {% endif %}
+            </div>
+
+            {{ form.submit(class="btn-auth-submit") }}
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="{{ url_for('login') }}">Sign in</a>
+        </div>
+    </div>
+</div>
+{% endblock content %}
